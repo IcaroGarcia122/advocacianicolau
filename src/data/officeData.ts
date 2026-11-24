@@ -152,16 +152,10 @@ export const lawyers: Lawyer[] = [
     name: 'Miguel Nicolau Junior',
     oab: 'OAB/PR 7.708',
     role: 'Sócio Fundador',
-    image: '/lawyer_miguel_nicolau.webp',
-    summary: 'Atuação consolidada há mais de quatro décadas, liderando estratégias de alta complexidade jurídica com sólida reputação e ética profissional.',
-    fullBio:
-      'Com inscrição histórica na Ordem dos Advogados do Brasil sob o número OAB/PR 7.708, Dr. Miguel Nicolau Junior é o fundador da banca.\n\nDesde 1978, atua ativamente na defesa dos interesses de cidadãos e empresas em Guarapuava, em todo o Paraná e nos Tribunais Superiores. Sua trajetória de integridade, dedicação aos direitos fundamentais e liderança forense no Tribunal do Júri e na advocacia contenciosa construiu a base sólida sobre a qual a Advocacia Nicolau se firmou como referência regional.',
-    specialties: [
-      'Tribunal do Júri',
-      'Direito Criminal Especializado',
-      'Estratégia Forense e Tribunais Superiores',
-      'Consultoria Jurídica Patrimonial',
-    ],
+    image: '',
+    summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
+    fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
+    specialties: [],
     whatsappDisplay: '(42) 99900-1970',
     whatsappDigits: '5542999001970',
   },
@@ -170,16 +164,10 @@ export const lawyers: Lawyer[] = [
     name: 'Elizanne Marcondes Soares',
     oab: 'OAB/PR 108.487',
     role: 'Advogada Sócia',
-    image: '/lawyer_elizanne_soares.webp',
-    summary: 'Atuação técnica e diligente com ênfase na defesa preventiva e contenciosa, prezando pelo acolhimento humanizado e soluções ágeis.',
-    fullBio:
-      'Dra. Elizanne Marcondes Soares (OAB/PR 108.487) integra a equipe com perfil dinâmico, rigor analítico e sensibilidade no tratamento das demandas.\n\nDedica-se a casos estratégicos de Direito Civil, Contratos e Direito de Família e Sucessões, aliando precisão processual ao constante aperfeiçoamento técnico para assegurar segurança jurídica e proteção patrimonial aos clientes da banca.',
-    specialties: [
-      'Direito de Família e Sucessões',
-      'Direito Civil e Responsabilidade Civil',
-      'Elaboração e Revisão de Contratos',
-      'Inventários e Partilhas Patrimoniais',
-    ],
+    image: '',
+    summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
+    fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
+    specialties: [],
     whatsappDisplay: '(42) 99151-2074',
     whatsappDigits: '5542991512074',
   },
@@ -188,16 +176,10 @@ export const lawyers: Lawyer[] = [
     name: 'Felipe Colman Bahls',
     oab: 'OAB/PR 108.488',
     role: 'Advogado Sócio',
-    image: '/lawyer_felipe_bahls.webp',
-    summary: 'Advocacia combativa e estratégica, com foco na garantia dos preceitos constitucionais e na defesa vigorosa dos direitos do cliente.',
-    fullBio:
-      'Dr. Felipe Colman Bahls (OAB/PR 108.488) atua com expressiva presença em audiências, defesas processuais, plantões criminais e recursos perante cortes estaduais e federais.\n\nSeu trabalho se destaca pela oratória apurada, estudo minucioso dos elementos probatórios e abordagem estratégica personalizada para cada fase do inquérito e da ação penal ou cível.',
-    specialties: [
-      'Direito Criminal e Audiências de Custódia',
-      'Habeas Corpus e Recursos Criminais',
-      'Execução Penal',
-      'Contencioso Estratégico',
-    ],
+    image: '',
+    summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
+    fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
+    specialties: [],
     whatsappDisplay: '(42) 99938-2924',
     whatsappDigits: '5542999382924',
   },
@@ -380,6 +362,27 @@ export const saveStoredArticles = (arts: Article[]): boolean => {
   return safeSaveToStorage('nicolau_articles_data', arts);
 };
 
+const LEGACY_LAWYER_IMAGES = new Set([
+  '/lawyer_miguel_nicolau.webp',
+  '/lawyer_elizanne_soares.webp',
+  '/lawyer_felipe_bahls.webp',
+  '/lawyer1_crop.webp',
+  '/lawyer2_crop.webp',
+  '/lawyer3_crop.webp',
+]);
+
+const LEGACY_LAWYER_SUMMARIES = new Set([
+  'Atuação consolidada há mais de quatro décadas, liderando estratégias de alta complexidade jurídica com sólida reputação e ética profissional.',
+  'Atuação técnica e diligente com ênfase na defesa preventiva e contenciosa, prezando pelo acolhimento humanizado e soluções ágeis.',
+  'Advocacia combativa e estratégica, com foco na garantia dos preceitos constitucionais e na defesa vigorosa dos direitos do cliente.',
+]);
+
+const LEGACY_LAWYER_BIOS = [
+  'Com inscrição histórica na Ordem dos Advogados do Brasil sob o número OAB/PR 7.708',
+  'Dra. Elizanne Marcondes Soares (OAB/PR 108.487) integra a equipe com perfil dinâmico',
+  'Dr. Felipe Colman Bahls (OAB/PR 108.488) atua com expressiva presença em audiências',
+];
+
 export const getStoredLawyers = (): Lawyer[] => {
   const saved = localStorage.getItem('nicolau_lawyers_data');
   if (saved) {
@@ -388,13 +391,29 @@ export const getStoredLawyers = (): Lawyer[] => {
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed.map((item: Lawyer) => {
           const fallback = lawyers.find((l) => l.id === item.id);
+          const cleanImage =
+            item.image && !LEGACY_LAWYER_IMAGES.has(item.image) ? item.image : '';
+          const isLegacySummary =
+            !item.summary || LEGACY_LAWYER_SUMMARIES.has(item.summary);
+          const isLegacyBio =
+            !item.fullBio ||
+            LEGACY_LAWYER_BIOS.some((prefix) => item.fullBio.startsWith(prefix));
           return {
             ...fallback,
             ...item,
+            image: cleanImage,
+            summary: isLegacySummary
+              ? fallback?.summary || 'Apresentação profissional em atualização pela Advocacia Nicolau.'
+              : item.summary,
+            fullBio: isLegacyBio
+              ? fallback?.fullBio || 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.'
+              : item.fullBio,
             specialties:
-              Array.isArray(item.specialties) && item.specialties.length > 0
+              isLegacyBio
+                ? []
+                : Array.isArray(item.specialties)
                 ? item.specialties
-                : fallback?.specialties,
+                : [],
             whatsappDisplay: item.whatsappDisplay || fallback?.whatsappDisplay,
             whatsappDigits: item.whatsappDigits || fallback?.whatsappDigits,
           };
@@ -546,62 +565,7 @@ export interface AnnouncementItem {
 
 export type PublicationItem = AnnouncementItem;
 
-export const initialAnnouncements: AnnouncementItem[] = [
-  {
-    id: 'garantias-criminais',
-    publicationType: 'Artigo Jurídico',
-    tag: 'Direito Criminal',
-    title: 'Audiência de Custódia e a Preservação das Garantias Constitucionais',
-    date: 'Modelo Ilustrativo · Para Aprovação',
-    author: 'Advocacia Nicolau',
-    readTime: '4 min de leitura',
-    image: pubCriminalImg,
-    excerpt:
-      'Conteúdo demonstrativo para apresentação visual da área Criminal: o papel técnico da defesa nas primeiras 24 horas após a prisão.',
-    featured: true,
-    content: [
-      'A audiência de custódia representa um dos maiores avanços do ordenamento processual penal brasileiro, consagrada por tratados internacionais e positivada na legislação pátria.',
-      'O ato assegura que toda pessoa presa em flagrante seja apresentada à autoridade judicial no prazo de 24 horas, permitindo o controle de legalidade da prisão e a verificação de medidas cautelares.',
-      'Este texto é um modelo demonstrativo reservado à futura substituição por artigo técnico redigido e aprovado pelo corpo jurídico da Advocacia Nicolau.',
-    ],
-  },
-  {
-    id: 'contratos-imobiliarios',
-    publicationType: 'Artigo Jurídico',
-    tag: 'Direito Civil',
-    title: 'Segurança Jurídica na Aquisição de Imóveis e Redação Contratual',
-    date: 'Modelo Ilustrativo · Para Aprovação',
-    author: 'Advocacia Nicolau',
-    readTime: '5 min de leitura',
-    image: pubCivilImg,
-    excerpt:
-      'Conteúdo demonstrativo para apresentação visual da área Cível: aspectos preventivos na análise documental e redação de contratos.',
-    featured: true,
-    content: [
-      'A celebração de contratos envolvendo transmissão de propriedade ou posse de bens imóveis demanda análise documental minuciosa e redação clara das obrigações assumidas pelas partes.',
-      'A verificação prévia de certidões e cláusulas resolutivas previne litígios onerosos e confere maior previsibilidade às relações patrimoniais.',
-      'Este texto é um modelo demonstrativo reservado à futura substituição por artigo técnico redigido e aprovado pelo corpo jurídico da Advocacia Nicolau.',
-    ],
-  },
-  {
-    id: 'planejamento-sucessorio',
-    publicationType: 'Artigo Jurídico',
-    tag: 'Direito de Família',
-    title: 'Planejamento Sucessório e Partilha: Preservação do Patrimônio Familiar',
-    date: 'Modelo Ilustrativo · Para Aprovação',
-    author: 'Advocacia Nicolau',
-    readTime: '4 min de leitura',
-    image: pubFamilyImg,
-    excerpt:
-      'Conteúdo demonstrativo para apresentação visual de Direito de Família: organização patrimonial antecipada e segurança jurídica sucessória.',
-    featured: true,
-    content: [
-      'O planejamento sucessório permite organizar de forma transparente e juridicamente segura a destinação do patrimônio familiar, reduzindo conflitos futuros.',
-      'Instrumentos como testamentos, doações e inventários conduzidos com acompanhamento especializado preservam tanto os bens quanto os vínculos familiares.',
-      'Este texto é um modelo demonstrativo reservado à futura substituição por artigo técnico redigido e aprovado pelo corpo jurídico da Advocacia Nicolau.',
-    ],
-  },
-];
+export const initialAnnouncements: AnnouncementItem[] = [];
 
 export const initialAnnouncementIds = new Set(initialAnnouncements.map((a) => a.id));
 
@@ -612,11 +576,14 @@ const LEGACY_UNAPPROVED_MOCK_IDS = new Set([
   'com-4',
   'com-5',
   'com-6',
+  'garantias-criminais',
+  'contratos-imobiliarios',
+  'planejamento-sucessorio',
 ]);
 
 const replaceLegacyStockImage = (img: string | undefined, tag?: string, id?: string): string => {
   if (!img) {
-    return pubReceptionImg;
+    return pubCivilImg;
   }
   const isLegacyStock =
     img.includes('hero_justice_themis') ||
@@ -637,7 +604,7 @@ const replaceLegacyStockImage = (img: string | undefined, tag?: string, id?: str
   if (id === 'planejamento-sucessorio' || lowerTag.includes('família') || lowerTag.includes('sucess')) {
     return pubFamilyImg;
   }
-  return pubReceptionImg;
+  return pubCivilImg;
 };
 
 const ANNOUNCEMENTS_STORAGE_KEY = 'nicolau_announcements_data';
@@ -700,7 +667,7 @@ export const loadAnnouncementsFromIDB = async (): Promise<AnnouncementItem[] | n
       req.onsuccess = () => {
         db.close();
         const res = req.result;
-        if (Array.isArray(res) && res.length > 0) {
+        if (Array.isArray(res)) {
           resolve(normalizeAnnouncements(res));
         } else {
           resolve(null);
@@ -773,9 +740,9 @@ const normalizeAnnouncements = (list: AnnouncementItem[]): AnnouncementItem[] =>
       typeof item.title === 'string' &&
       !LEGACY_UNAPPROVED_MOCK_IDS.has(item.id)
   );
-  const source = filtered.length > 0 ? filtered : initialAnnouncements;
-  const hasFeaturedProp = source.some((item) => typeof item?.featured === 'boolean');
-  return source.map((item, idx) => ({
+  if (filtered.length === 0) return [];
+  const hasFeaturedProp = filtered.some((item) => typeof item?.featured === 'boolean');
+  return filtered.map((item, idx) => ({
     ...item,
     id: item.id || `pub-${idx}-${Date.now()}`,
     publicationType:
@@ -799,11 +766,8 @@ export const getStoredAnnouncements = (): AnnouncementItem[] => {
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return normalizeAnnouncements(parsed);
-      }
-      if (Array.isArray(parsed) && parsed.length === 0) {
-        return [];
       }
     } catch {
       return initialAnnouncements;
@@ -825,7 +789,7 @@ export const saveStoredAnnouncements = (items: AnnouncementItem[]): boolean => {
   // Fallback for localStorage 5MB quota: keep text/metadata in localStorage while IndexedDB holds full images
   const lightweightCopy = normalized.map((item) =>
     item.image.startsWith('data:image') && item.image.length > 150000
-      ? { ...item, image: pubReceptionImg }
+      ? { ...item, image: pubCivilImg }
       : item
   );
   return safeSaveToStorage(ANNOUNCEMENTS_STORAGE_KEY, lightweightCopy);

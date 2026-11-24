@@ -27,6 +27,7 @@ interface ContactSectionProps {
   onUpdateContactInfo: (updated: ContactInfo) => void;
   preselectedArea?: string;
   preselectedLawyer?: string;
+  onOpenPrivacy?: () => void;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
@@ -34,6 +35,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   onUpdateContactInfo,
   preselectedArea,
   preselectedLawyer,
+  onOpenPrivacy,
 }) => {
   // Form State
   const [formData, setFormData] = useState({
@@ -502,9 +504,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     )}
                   </button>
 
-                  <p className="text-[11px] text-[#FAF8F4]/50 text-center font-light pt-2">
-                    Seus dados estão protegidos nos termos da LGPD (Lei nº 13.709/18) e protegidos pelo
-                    sigilo da advocacia.
+                  <p className="text-[11px] text-[#FAF8F4]/60 text-center font-light pt-2 leading-relaxed">
+                    Seus dados são utilizados exclusivamente para retorno do atendimento, nos termos da LGPD (Lei nº 13.709/18) e do sigilo profissional da advocacia.{' '}
+                    {onOpenPrivacy && (
+                      <button
+                        type="button"
+                        onClick={onOpenPrivacy}
+                        className="text-[#D6B779] hover:text-[#FAF8F4] underline underline-offset-4 transition-colors cursor-pointer font-normal"
+                      >
+                        Acesse nossa Política de Privacidade
+                      </button>
+                    )}
+                    .
                   </p>
                 </form>
               )}

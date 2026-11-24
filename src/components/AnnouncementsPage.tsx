@@ -257,22 +257,26 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({
           <div className="py-20 text-center bg-[#251D17]/40 border border-[#B89554]/20 rounded-2xl p-8">
             <BellRing className="w-12 h-12 text-[#CBA86B]/50 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-[#FAF8F4] mb-2">
-              Nenhuma publicação encontrada
+              {items.length === 0 ? 'Publicações jurídicas em preparação' : 'Nenhuma publicação encontrada'}
             </h3>
             <p className="text-sm text-[#FAF8F4]/70 max-w-md mx-auto mb-6">
-              Nenhum conteúdo corresponde à sua busca ou filtros selecionados.
+              {items.length === 0
+                ? 'Em breve este portal reunirá artigos jurídicos, notícias e comunicados oficiais aprovados pela Advocacia Nicolau.'
+                : 'Nenhum conteúdo corresponde à sua busca ou filtros selecionados.'}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedType('all');
-                setSelectedCategory('all');
-              }}
-              className="px-5 py-2 rounded-full border border-[#CBA86B] text-[#CBA86B] text-xs font-semibold hover:bg-[#CBA86B] hover:text-[#17130F] transition-colors cursor-pointer"
-            >
-              Limpar filtros
-            </button>
+            {items.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedType('all');
+                  setSelectedCategory('all');
+                }}
+                className="px-5 py-2 rounded-full border border-[#CBA86B] text-[#CBA86B] text-xs font-semibold hover:bg-[#CBA86B] hover:text-[#17130F] transition-colors cursor-pointer"
+              >
+                Limpar filtros
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -291,7 +295,7 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({
                     loading="lazy"
                     decoding="async"
                     onError={(e) => {
-                      e.currentTarget.src = editorialVisualAssets.reception;
+                      e.currentTarget.src = editorialVisualAssets.civil;
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#231B15] via-black/40 to-transparent" />

@@ -130,88 +130,119 @@ export const Team: React.FC<TeamProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {lawyersList.map((lawyer) => (
-              <article
-                key={lawyer.id}
-                className="group bg-[#FAF8F4] border border-[#B89554]/35 hover:border-[#8C6F36] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Large Unobstructed Portrait Photo */}
-                  <div
-                    onClick={() => handleOpenProfile(lawyer.id)}
-                    className="aspect-[4/5] w-full overflow-hidden bg-[#17130F] cursor-pointer"
-                  >
-                    <img
-                      src={lawyer.image}
-                      alt={`${lawyer.name} — ${lawyer.role}`}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+            {lawyersList.map((lawyer) => {
+              const initials = lawyer.name
+                .split(' ')
+                .filter((part) => part.length > 2)
+                .slice(0, 2)
+                .map((part) => part[0]?.toUpperCase())
+                .join('');
 
-                  {/* Clean Legible Credentials & Bio Summary */}
-                  <div className="p-6 space-y-4">
-                    <div className="border-b border-[#B89554]/25 pb-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span
-                          className="text-xs uppercase tracking-[0.16em] text-[#8C6F36] font-semibold"
-                          style={{ fontFamily: "'Cinzel', serif" }}
-                        >
-                          {lawyer.role}
-                        </span>
-                        <span className="text-xs font-semibold text-[#17130F] bg-[#EFE8DA] border border-[#B89554]/40 px-2.5 py-0.5 rounded">
-                          {lawyer.oab}
-                        </span>
-                      </div>
-
-                      <h3
-                        onClick={() => handleOpenProfile(lawyer.id)}
-                        className="text-xl sm:text-2xl font-normal text-[#17130F] group-hover:text-[#8C6F36] transition-colors leading-snug cursor-pointer"
-                        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                      >
-                        {lawyer.name}
-                      </h3>
+              return (
+                <article
+                  key={lawyer.id}
+                  className="group bg-[#FAF8F4] border border-[#B89554]/35 hover:border-[#8C6F36] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    {/* Large Unobstructed Portrait Frame or Provisional Architectural Placeholder */}
+                    <div
+                      onClick={() => handleOpenProfile(lawyer.id)}
+                      className="aspect-[4/5] w-full overflow-hidden bg-[#17130F] cursor-pointer relative"
+                    >
+                      {lawyer.image ? (
+                        <img
+                          src={lawyer.image}
+                          alt={`${lawyer.name} — ${lawyer.role}`}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#1D1712] to-[#120E0B]">
+                          <div className="w-24 h-24 rounded-full border border-[#B89554]/45 flex items-center justify-center mb-5 bg-[#17130F]">
+                            <span
+                              className="text-3xl font-normal text-[#D6B779] tracking-wider"
+                              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                            >
+                              {initials}
+                            </span>
+                          </div>
+                          <span
+                            className="text-[11px] uppercase tracking-[0.22em] text-[#D6B779]/90 font-medium block mb-1.5"
+                            style={{ fontFamily: "'Cinzel', serif" }}
+                          >
+                            {lawyer.oab}
+                          </span>
+                          <span className="text-xs text-[#FAF8F4]/60 font-light max-w-[190px] leading-relaxed">
+                            Fotografia profissional em atualização
+                          </span>
+                        </div>
+                      )}
                     </div>
 
-                    <p className="text-sm text-[#2E2721] font-normal leading-relaxed">
-                      {lawyer.summary}
-                    </p>
+                    {/* Clean Legible Credentials & Bio Summary */}
+                    <div className="p-6 space-y-4">
+                      <div className="border-b border-[#B89554]/25 pb-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <span
+                            className="text-xs uppercase tracking-[0.16em] text-[#8C6F36] font-semibold"
+                            style={{ fontFamily: "'Cinzel', serif" }}
+                          >
+                            {lawyer.role}
+                          </span>
+                          <span className="text-xs font-semibold text-[#17130F] bg-[#EFE8DA] border border-[#B89554]/40 px-2.5 py-0.5 rounded">
+                            {lawyer.oab}
+                          </span>
+                        </div>
 
-                    {lawyer.specialties && lawyer.specialties.length > 0 && (
-                      <div className="pt-1 space-y-1.5">
-                        <span className="text-[11px] uppercase tracking-[0.18em] text-[#8C6F36] font-semibold block">
-                          Áreas de Atuação
-                        </span>
-                        <ul className="space-y-1">
-                          {lawyer.specialties.slice(0, 3).map((spec, idx) => (
-                            <li
-                              key={idx}
-                              className="text-xs sm:text-[13px] text-[#17130F]/85 font-medium flex items-start gap-2"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#B89554] mt-1.5 shrink-0" />
-                              <span>{spec}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <h3
+                          onClick={() => handleOpenProfile(lawyer.id)}
+                          className="text-xl sm:text-2xl font-normal text-[#17130F] group-hover:text-[#8C6F36] transition-colors leading-snug cursor-pointer"
+                          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                        >
+                          {lawyer.name}
+                        </h3>
                       </div>
-                    )}
-                  </div>
-                </div>
 
-                <div className="px-6 pb-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenProfile(lawyer.id)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#17130F] hover:bg-[#8C6F36] text-[#FAF8F4] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    <UserCheck className="w-4 h-4 text-[#D6B779] shrink-0" />
-                    <span>Ver Biografia</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
-                  </button>
-                </div>
-              </article>
-            ))}
+                      <p className="text-sm text-[#2E2721] font-normal leading-relaxed">
+                        {lawyer.summary}
+                      </p>
+
+                      {lawyer.specialties && lawyer.specialties.length > 0 && (
+                        <div className="pt-1 space-y-1.5">
+                          <span className="text-[11px] uppercase tracking-[0.18em] text-[#8C6F36] font-semibold block">
+                            Áreas de Atuação
+                          </span>
+                          <ul className="space-y-1">
+                            {lawyer.specialties.slice(0, 3).map((spec, idx) => (
+                              <li
+                                key={idx}
+                                className="text-xs sm:text-[13px] text-[#17130F]/85 font-medium flex items-start gap-2"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#B89554] mt-1.5 shrink-0" />
+                                <span>{spec}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenProfile(lawyer.id)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#17130F] hover:bg-[#8C6F36] text-[#FAF8F4] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <UserCheck className="w-4 h-4 text-[#D6B779] shrink-0" />
+                      <span>Ver Biografia</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

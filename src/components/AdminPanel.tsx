@@ -183,10 +183,6 @@ const ImageAttachmentPicker: React.FC<ImageAttachmentPickerProps> = ({
     { label: 'Sala de Reuniões', path: editorialVisualAssets.meetingRoom },
     { label: 'Criminal / Plenário', path: editorialVisualAssets.criminal },
     { label: 'Cível / Contratos', path: editorialVisualAssets.civil },
-    { label: 'Família / Sala', path: editorialVisualAssets.family },
-    { label: 'Dr. Miguel', path: '/lawyer_miguel_nicolau.webp' },
-    { label: 'Dra. Elizanne', path: '/lawyer_elizanne_soares.webp' },
-    { label: 'Dr. Felipe', path: '/lawyer_felipe_bahls.webp' },
   ];
 
   const isInlineDataUrl = value.startsWith('data:image');
@@ -211,7 +207,7 @@ const ImageAttachmentPicker: React.FC<ImageAttachmentPickerProps> = ({
               alt="Preview"
               className="w-full h-full object-cover"
               onError={(e) => {
-                e.currentTarget.src = editorialVisualAssets.reception;
+                e.currentTarget.src = editorialVisualAssets.civil;
               }}
             />
           ) : (
@@ -261,7 +257,7 @@ const ImageAttachmentPicker: React.FC<ImageAttachmentPickerProps> = ({
                 <span className="font-medium truncate">Imagem anexada do dispositivo (pronta para publicação)</span>
                 <button
                   type="button"
-                  onClick={() => onChange(editorialVisualAssets.reception)}
+                  onClick={() => onChange(editorialVisualAssets.civil)}
                   className="text-[11px] font-semibold underline shrink-0 cursor-pointer hover:text-emerald-950"
                 >
                   Usar link/padrão
@@ -432,7 +428,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     author: 'Advocacia Nicolau',
     readTime: '4 min de leitura',
     date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }),
-    image: editorialVisualAssets.reception,
+    image: editorialVisualAssets.civil,
     contentRaw: '',
   });
 
@@ -456,7 +452,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       author: 'Advocacia Nicolau',
       readTime: '4 min de leitura',
       date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }),
-      image: editorialVisualAssets.reception,
+      image: editorialVisualAssets.civil,
       contentRaw: '',
     });
     setIsArticleModalOpen(true);
@@ -494,7 +490,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       author: articleForm.author.trim() || 'Advocacia Nicolau',
       readTime: articleForm.readTime.trim() || '4 min de leitura',
       date: articleForm.date,
-      image: articleForm.image.trim() || editorialVisualAssets.reception,
+      image: articleForm.image.trim() || editorialVisualAssets.civil,
       content: contentParagraphs.length > 0 ? contentParagraphs : [articleForm.description],
     };
 
@@ -569,7 +565,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }),
       author: 'Advocacia Nicolau',
       readTime: '3 min de leitura',
-      image: editorialVisualAssets.reception,
+      image: editorialVisualAssets.civil,
       excerpt: '',
       content: [''],
       featured: featuredByDefault,
@@ -587,7 +583,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       date: item.date.trim() || new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }),
       author: (item.author || '').trim() || 'Advocacia Nicolau',
       readTime: (item.readTime || '').trim() || '3 min de leitura',
-      image: item.image.trim() || editorialVisualAssets.reception,
+      image: item.image.trim() || editorialVisualAssets.civil,
       excerpt: item.excerpt.trim(),
       content: cleanedContent.length > 0 ? cleanedContent : [item.excerpt.trim() || item.title.trim()],
       featured: item.featured ?? true,
@@ -712,7 +708,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       tag: article.category,
       title: article.title,
       date: article.date,
-      image: article.image || editorialVisualAssets.reception,
+      image: article.image || editorialVisualAssets.civil,
       excerpt: article.description,
       content: article.content,
       featured: true,
@@ -748,7 +744,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         tag: article.category,
         title: article.title,
         date: article.date,
-        image: article.image || editorialVisualAssets.reception,
+        image: article.image || editorialVisualAssets.civil,
         excerpt: article.description,
         content: article.content,
         featured: true,
@@ -1482,7 +1478,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               alt={item.title}
                               className="w-full h-full object-cover"
                               onError={(e) => {
-                                e.currentTarget.src = editorialVisualAssets.reception;
+                                e.currentTarget.src = editorialVisualAssets.civil;
                               }}
                             />
                             <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#967444] text-white text-[10px] font-bold">
@@ -1670,7 +1666,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               alt={item.title}
                               className="w-14 h-12 rounded-lg object-cover shrink-0 border border-slate-200"
                               onError={(e) => {
-                                e.currentTarget.src = editorialVisualAssets.reception;
+                                e.currentTarget.src = editorialVisualAssets.civil;
                               }}
                             />
                             <div className="min-w-0">
@@ -1812,7 +1808,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               alt={item.title}
                               className="w-full h-full object-cover"
                               onError={(e) => {
-                                e.currentTarget.src = editorialVisualAssets.reception;
+                                e.currentTarget.src = editorialVisualAssets.civil;
                               }}
                             />
                             <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#967444] text-white text-[10px] font-bold">
@@ -2066,15 +2062,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   >
                     <div>
                       <div className="flex items-center gap-3.5 mb-4">
-                        <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 shrink-0 shadow-sm">
-                          <img
-                            src={lawyer.image}
-                            alt={lawyer.name}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.src = editorialVisualAssets.reception;
-                            }}
-                          />
+                        <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-300 bg-[#17130F] shrink-0 shadow-sm flex items-center justify-center">
+                          {lawyer.image ? (
+                            <img
+                              src={lawyer.image}
+                              alt={lawyer.name}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                            />
+                          ) : (
+                            <span
+                              className="text-base font-medium text-[#D6B779]"
+                              style={{ fontFamily: "'Playfair Display', serif" }}
+                            >
+                              {lawyer.name
+                                .replace(/^(Dr\.|Dra\.)\s+/i, '')
+                                .split(/\s+/)
+                                .filter(Boolean)
+                                .slice(0, 2)
+                                .map((part) => part[0])
+                                .join('')}
+                            </span>
+                          )}
                         </div>
                         <div>
                           <h4 className="text-base font-bold text-slate-900 leading-tight">
@@ -2682,7 +2693,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               alt={candidate.title}
                               className="w-16 h-14 rounded-xl object-cover shrink-0 border border-slate-200"
                               onError={(e) => {
-                                e.currentTarget.src = editorialVisualAssets.reception;
+                                e.currentTarget.src = editorialVisualAssets.civil;
                               }}
                             />
                             <div className="min-w-0">
@@ -2748,7 +2759,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             alt={art.title}
                             className="w-16 h-14 rounded-xl object-cover shrink-0 border border-slate-200"
                             onError={(e) => {
-                              e.currentTarget.src = editorialVisualAssets.reception;
+                              e.currentTarget.src = editorialVisualAssets.civil;
                             }}
                           />
                           <div className="min-w-0">
@@ -2901,7 +2912,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {/* Image Attachment Picker */}
               <ImageAttachmentPicker
                 label="Imagem de Capa da Publicação *"
-                value={editingAnnouncement.image || editorialVisualAssets.reception}
+                value={editingAnnouncement.image || editorialVisualAssets.civil}
                 onChange={(img) => setEditingAnnouncement({ ...editingAnnouncement, image: img })}
                 helperText="Anexe uma foto do seu dispositivo ou escolha das imagens do escritório."
               />

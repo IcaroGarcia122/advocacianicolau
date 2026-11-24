@@ -75,7 +75,7 @@ export const About: React.FC<AboutProps> = ({ contactInfo = initialContactInfo }
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
-                    e.currentTarget.src = editorialVisualAssets.reception;
+                    e.currentTarget.src = editorialVisualAssets.facade;
                   }}
                 />
               </div>
@@ -122,7 +122,7 @@ export const About: React.FC<AboutProps> = ({ contactInfo = initialContactInfo }
                   className="text-[10px] uppercase tracking-[0.22em] text-[#D6B779] font-medium whitespace-nowrap"
                   style={{ fontFamily: "'Cinzel', serif" }}
                 >
-                  Sede Própria · Desde 1978
+                  Sede da Advocacia Nicolau
                 </span>
               </div>
             </div>
@@ -166,27 +166,16 @@ export const About: React.FC<AboutProps> = ({ contactInfo = initialContactInfo }
             </div>
 
             {/* Clean Architectural Foundation Strip */}
-            <div className="w-full max-w-xl grid grid-cols-3 gap-4 py-5 mb-8 border-y border-[#B89554]/25">
+            <div className="w-full max-w-xl grid grid-cols-2 gap-6 py-5 mb-8 border-y border-[#B89554]/25">
               <div>
                 <span
                   className="block text-2xl sm:text-3xl font-normal text-[#D6B779]"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  1978
+                  Desde 1978
                 </span>
                 <span className="text-xs text-[#FAF8F4]/75 font-light">
-                  Ano de fundação
-                </span>
-              </div>
-              <div>
-                <span
-                  className="block text-2xl sm:text-3xl font-normal text-[#D6B779]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  +45 anos
-                </span>
-                <span className="text-xs text-[#FAF8F4]/75 font-light">
-                  De história
+                  Atuação jurídica tradicional
                 </span>
               </div>
               <div>

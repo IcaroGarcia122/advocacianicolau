@@ -90,8 +90,11 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             <p>
               Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), coletamos
               apenas os dados estritamente necessários para o atendimento inicial e retorno de
-              contato (nome, telefone, e-mail e resumo da mensagem). Os dados não são cedidos,
-              comercializados ou compartilhados com terceiros sob nenhuma hipótese.
+              contato (nome, telefone, e-mail, área de interesse e resumo da mensagem). As informações
+              preenchidas no formulário são direcionadas aos canais oficiais de comunicação do
+              escritório (WhatsApp e e-mail institucional) exclusivamente para possibilitar o retorno
+              ao solicitante, não sendo cedidas, comercializadas ou compartilhadas com terceiros
+              para fins publicitários ou alheios ao atendimento jurídico.
             </p>
           </section>
 

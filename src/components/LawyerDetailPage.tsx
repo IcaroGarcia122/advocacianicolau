@@ -144,13 +144,40 @@ export const LawyerDetailPage: React.FC<LawyerDetailPageProps> = ({
             <div className="lg:col-span-5">
               <div className="sticky top-28">
                 <div className="relative rounded-3xl overflow-hidden border border-[#B89554]/45 bg-[#17130F] shadow-2xl aspect-[3/4]">
-                  <img
-                    src={lawyer.image}
-                    alt={`${lawyer.name} — ${lawyer.role} da Advocacia Nicolau`}
-                    className="w-full h-full object-cover object-top"
-                    loading="eager"
-                    decoding="sync"
-                  />
+                  {lawyer.image ? (
+                    <img
+                      src={lawyer.image}
+                      alt={`${lawyer.name} — ${lawyer.role} da Advocacia Nicolau`}
+                      className="w-full h-full object-cover object-top"
+                      loading="eager"
+                      decoding="sync"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#1D1712] to-[#120E0B]">
+                      <div className="w-28 h-28 rounded-full border border-[#B89554]/45 flex items-center justify-center mb-6 bg-[#17130F]">
+                        <span
+                          className="text-4xl font-normal text-[#D6B779] tracking-wider"
+                          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                        >
+                          {lawyer.name
+                            .split(' ')
+                            .filter((p) => p.length > 2)
+                            .slice(0, 2)
+                            .map((p) => p[0]?.toUpperCase())
+                            .join('')}
+                        </span>
+                      </div>
+                      <span
+                        className="text-xs uppercase tracking-[0.22em] text-[#D6B779] font-medium mb-2"
+                        style={{ fontFamily: "'Cinzel', serif" }}
+                      >
+                        {lawyer.oab}
+                      </span>
+                      <span className="text-xs text-[#FAF8F4]/65 font-light max-w-[220px] leading-relaxed">
+                        Fotografia profissional em atualização pela Advocacia Nicolau
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Direct Contact Card below photo */}
@@ -306,11 +333,27 @@ export const LawyerDetailPage: React.FC<LawyerDetailPageProps> = ({
                         onClick={() => onSelectLawyer(other.id)}
                         className="group flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#B89554]/30 hover:border-[#8C6F36] shadow-sm hover:shadow-md transition-all text-left cursor-pointer"
                       >
-                        <img
-                          src={other.image}
-                          alt={other.name}
-                          className="w-16 h-16 rounded-xl object-cover object-top shrink-0 border border-[#B89554]/30"
-                        />
+                        {other.image ? (
+                          <img
+                            src={other.image}
+                            alt={other.name}
+                            className="w-16 h-16 rounded-xl object-cover object-top shrink-0 border border-[#B89554]/30"
+                          />
+                        ) : (
+                          <div className="w-16 h-16 rounded-xl shrink-0 border border-[#B89554]/35 bg-[#17130F] flex items-center justify-center">
+                            <span
+                              className="text-base font-normal text-[#D6B779]"
+                              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                            >
+                              {other.name
+                                .split(' ')
+                                .filter((p) => p.length > 2)
+                                .slice(0, 2)
+                                .map((p) => p[0]?.toUpperCase())
+                                .join('')}
+                            </span>
+                          </div>
+                        )}
                         <div className="min-w-0 flex-1">
                           <span className="text-[10px] uppercase tracking-wider text-[#8C6F36] font-semibold block">
                             {other.oab}

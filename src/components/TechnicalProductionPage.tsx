@@ -321,7 +321,7 @@ export const TechnicalProductionPage: React.FC<TechnicalProductionPageProps> = (
                     decoding="async"
                     onError={(e) => {
                       const target = e.currentTarget;
-                      target.src = editorialVisualAssets.reception;
+                      target.src = editorialVisualAssets.civil;
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1D1713] via-transparent to-black/20" />

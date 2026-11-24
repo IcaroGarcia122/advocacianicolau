@@ -19,12 +19,11 @@ export const CtaSection: React.FC<CtaSectionProps> = ({ contactInfo }) => {
       {/* Full-bleed architectural background photo with smooth espresso gradient */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
-          src={editorialVisualAssets.reception}
-          alt="Ambiente de recepção da Advocacia Nicolau"
-          className="w-full h-full object-cover object-center filter brightness-[0.82] contrast-[1.05]"
+          src={editorialVisualAssets.modernOffice}
+          alt="Dependências da Advocacia Nicolau em Guarapuava, PR"
+          className="w-full h-full object-cover object-[center_55%] filter brightness-[0.78] contrast-[1.05]"
           loading="lazy"
           decoding="async"
-          referrerPolicy="no-referrer"
         />
         {/* Degrade horizontal pegando a sessão inteira para destacar as palavras */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#16120E]/20 via-[#16120E]/85 to-[#16120E]" />
