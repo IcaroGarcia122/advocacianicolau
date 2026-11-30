@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import {
   ContactInfo,
   HeroSettings,
+  editorialVisualAssets,
   initialContactInfo,
   initialHeroSettings,
 } from '../data/officeData';
@@ -45,21 +46,21 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="inicio"
-      className="relative z-10 min-h-[88vh] lg:min-h-[92vh] flex items-center bg-[#17130F] pt-36 sm:pt-40 lg:pt-48 pb-14 overflow-hidden border-b border-[#B89554]/20"
+      className="relative z-10 min-h-[88vh] lg:min-h-[92vh] flex items-center bg-[#17130F] pt-40 sm:pt-44 lg:pt-48 pb-14 overflow-hidden border-b border-[#B89554]/20"
     >
-      {/* Background: Original Lady Justice Hero Composition */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* Background: Real Consultation Room with Backlit AN Emblem */}
+      <div className="absolute inset-0 lg:left-[34%] z-0 pointer-events-none">
         <img
-          src="/hero_justice_bg.webp"
-          alt="Estátua da Justiça em bronze dourado — Advocacia Nicolau"
-          className="w-full h-full object-cover object-[82%_15%] lg:object-[center_18%]"
+          src={editorialVisualAssets.consultationRoom}
+          alt="Sala de atendimento da Advocacia Nicolau em Guarapuava, PR"
+          className="w-full h-full object-cover object-[56%_42%] lg:object-[55%_44%]"
           loading="eager"
           decoding="sync"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-[#17130F]/30 lg:bg-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#17130F]/95 via-[#17130F]/75 to-[#17130F]/25 lg:via-[#17130F]/70 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#17130F]/90 via-transparent to-[#17130F]/55 lg:to-[#17130F]/45" />
+        <div className="absolute inset-0 bg-[#17130F]/60 lg:bg-[#17130F]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#17130F] via-[#17130F]/75 via-30% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#17130F] via-transparent to-[#17130F]/75" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-8 sm:py-12">
