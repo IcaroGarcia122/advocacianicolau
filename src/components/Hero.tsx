@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="inicio"
-      className="relative z-10 min-h-[88vh] lg:min-h-[92vh] flex items-center bg-[#17130F] pt-32 sm:pt-36 lg:pt-36 pb-14 overflow-hidden border-b border-[#B89554]/20"
+      className="relative z-10 min-h-[88vh] lg:min-h-[92vh] flex items-center bg-[#17130F] pt-36 sm:pt-40 lg:pt-48 pb-14 overflow-hidden border-b border-[#B89554]/20"
     >
       {/* Background: Original Lady Justice Hero Composition */}
       <div className="absolute inset-0 z-0 pointer-events-none">

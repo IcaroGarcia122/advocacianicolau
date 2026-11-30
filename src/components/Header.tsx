@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-40 py-4 sm:py-5 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#17130F]/90 via-[#17130F]/65 to-transparent">
+    <header className="absolute top-0 left-0 right-0 z-40 py-3 sm:py-4 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#17130F]/90 via-[#17130F]/65 to-transparent">
       <div className="w-full max-w-7xl mx-auto">
         {/* Desktop & Laptop Layout: Left links | Center Official Logo | Right links */}
         <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center gap-4 xl:gap-8 w-full">
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="cursor-pointer"
             aria-label="Advocacia Nicolau"
           >
-            <Logo variant="gold" size="md" />
+            <Logo variant="gold" size="lg" />
           </button>
 
           <button
