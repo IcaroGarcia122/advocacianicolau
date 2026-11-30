@@ -46,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="inicio"
-      className="relative z-10 min-h-[88vh] lg:min-h-[92vh] flex items-center bg-[#17130F] pt-40 sm:pt-44 lg:pt-48 pb-14 overflow-hidden border-b border-[#B89554]/20"
+      className="relative z-10 bg-[#17130F] pt-36 sm:pt-40 lg:pt-48 xl:pt-52 pb-12 sm:pb-16 lg:pb-20 overflow-hidden border-b border-[#B89554]/20"
     >
       {/* Background: Real Consultation Room with Backlit AN Emblem */}
       <div className="absolute inset-0 lg:left-[34%] z-0 pointer-events-none">
@@ -60,10 +60,10 @@ export const Hero: React.FC<HeroProps> = ({
         />
         <div className="absolute inset-0 bg-[#17130F]/60 lg:bg-[#17130F]/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#17130F] via-[#17130F]/75 via-30% to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#17130F] via-transparent to-[#17130F]/75" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#17130F] via-transparent to-[#17130F]/50" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-2 pb-2 sm:py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Hero Text Content */}
           <div className="lg:col-span-8 flex flex-col justify-center">
