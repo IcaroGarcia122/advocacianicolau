@@ -146,11 +146,11 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({
 
       {/* Hero Banner (Fundo Branco conforme preferência visual) */}
       <section className="relative py-16 sm:py-24 bg-white text-[#17130F] border-b border-[#8C6F36]/20 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.06] pointer-events-none mix-blend-multiply">
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply">
           <img
-            src={editorialVisualAssets.facade}
+            src={editorialVisualAssets.receptionMarble}
             alt=""
-            className="w-full h-full object-cover filter contrast-125"
+            className="w-full h-full object-cover"
             loading="lazy"
             decoding="async"
           />

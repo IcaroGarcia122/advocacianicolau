@@ -1,26 +1,31 @@
-import pubCriminalImg from '../assets/images/pub_editorial_criminal_law_1795023553159.jpg';
-import pubCivilImg from '../assets/images/pub_editorial_contracts_civil_1795023554834.jpg';
-import pubFamilyImg from '../assets/images/pub_editorial_family_planning_1795023553728.jpg';
-import pubReceptionImg from '../assets/images/pub_editorial_reception_office_1795023555594.jpg';
-import officeFacadeFrontImg from '../assets/images/Fachada da Advocacia Nicolau em Destaque (1).webp';
-import officeFacadeAngleImg from '../assets/images/Imagem do ChatGPT 18 de nov. de 2026, 15_08_42.png';
-import officeReceptionDetailsImg from '../assets/images/Recepção Moderna com Detalhes Elegantes.png';
-import officeModernInteriorImg from '../assets/images/Escritório de Advocacia Moderno e Elegante.png';
-import officeReceptionMarbleImg from '../assets/images/Recepção moderna com mármore e madeira (1).png';
-import officeMeetingRoomImg from '../assets/images/Sala de Reuniões Elegante e Acolhedora (2).png';
+import pubCriminalImg from '../assets/images/optimized/pub_criminal.webp';
+import pubCivilImg from '../assets/images/optimized/pub_civil.webp';
+import officeReceptionDetailsImg from '../assets/images/optimized/office_reception_details.webp';
+import officeReceptionMarbleImg from '../assets/images/optimized/office_reception_marble.webp';
+import officeMeetingRoomImg from '../assets/images/optimized/office_meeting_room.webp';
+import officeFacadeFrontRealImg from '../assets/images/optimized/office_facade_front.webp';
+import officeFacadeSignRealImg from '../assets/images/optimized/office_facade_sign.webp';
+import officeConsultationRealImg from '../assets/images/optimized/office_consultation_room.webp';
+import officeLogoImg from '../assets/images/optimized/logo_nicolau_gold.webp';
+import lawyerFelipeImg from '../assets/images/optimized/lawyer_felipe.webp';
+import lawyerElizanneImg from '../assets/images/optimized/lawyer_elizanne.webp';
+import lawyerMiguelImg from '../assets/images/optimized/lawyer_miguel.webp';
+import teamStudioImg from '../assets/images/optimized/team_studio.webp';
 
 export const editorialVisualAssets = {
   criminal: pubCriminalImg,
   civil: pubCivilImg,
-  family: pubFamilyImg,
-  reception: pubReceptionImg,
+  facadeReal: officeFacadeFrontRealImg,
+  facadeSign: officeFacadeSignRealImg,
+  consultationRoom: officeConsultationRealImg,
   receptionDetails: officeReceptionDetailsImg,
   receptionMarble: officeReceptionMarbleImg,
   meetingRoom: officeMeetingRoomImg,
-  modernOffice: officeModernInteriorImg,
-  facade: officeFacadeFrontImg,
-  facadeAngle: officeFacadeAngleImg,
-  team: '/team_juri.webp',
+  logo: officeLogoImg,
+  team: teamStudioImg,
+  lawyerMiguel: lawyerMiguelImg,
+  lawyerElizanne: lawyerElizanneImg,
+  lawyerFelipe: lawyerFelipeImg,
 };
 
 export interface Lawyer {
@@ -152,7 +157,7 @@ export const lawyers: Lawyer[] = [
     name: 'Miguel Nicolau Junior',
     oab: 'OAB/PR 7.708',
     role: 'Sócio Fundador',
-    image: '',
+    image: lawyerMiguelImg,
     summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
     fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
     specialties: [],
@@ -164,7 +169,7 @@ export const lawyers: Lawyer[] = [
     name: 'Elizanne Marcondes Soares',
     oab: 'OAB/PR 108.487',
     role: 'Advogada Sócia',
-    image: '',
+    image: lawyerElizanneImg,
     summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
     fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
     specialties: [],
@@ -176,7 +181,7 @@ export const lawyers: Lawyer[] = [
     name: 'Felipe Colman Bahls',
     oab: 'OAB/PR 108.488',
     role: 'Advogado Sócio',
-    image: '',
+    image: lawyerFelipeImg,
     summary: 'Apresentação profissional em atualização pela Advocacia Nicolau.',
     fullBio: 'Biografia e qualificações profissionais em revisão para publicação definitiva pela Advocacia Nicolau.',
     specialties: [],
@@ -289,7 +294,7 @@ export const articles: Article[] = [
     date: '10 de Setembro de 2026',
     author: 'Advocacia Nicolau',
     readTime: '6 min de leitura',
-    image: pubFamilyImg,
+    image: pubCivilImg,
     content: [
       'A sucessão hereditária é um dos momentos mais sensíveis na trajetória de qualquer núcleo familiar e empresarial. Quando não planejada, pode desencadear conflitos duradouros e a dilapidação do patrimônio acumulado ao longo de gerações.',
       'O planejamento sucessório viabiliza instrumentos eficazes como testamentos públicos, doações com reserva de usufruto, cláusulas de incomunicabilidade e inalienabilidade, bem como a constituição de holdings patrimoniais.',
@@ -392,7 +397,9 @@ export const getStoredLawyers = (): Lawyer[] => {
         return parsed.map((item: Lawyer) => {
           const fallback = lawyers.find((l) => l.id === item.id);
           const cleanImage =
-            item.image && !LEGACY_LAWYER_IMAGES.has(item.image) ? item.image : '';
+            item.image && !LEGACY_LAWYER_IMAGES.has(item.image)
+              ? item.image
+              : fallback?.image || '';
           const isLegacySummary =
             !item.summary || LEGACY_LAWYER_SUMMARIES.has(item.summary);
           const isLegacyBio =
@@ -450,7 +457,7 @@ export const initialHighlights: HighlightItem[] = [
     title: 'Planejamento Societário e Proteção Patrimonial de Grupos Empresariais no Paraná',
     subtitle: 'Estruturação de holdings familiares e blindagem patrimonial preventiva.',
     date: '10 de Novembro de 2026',
-    image: officeFacadeFrontImg,
+    image: officeReceptionMarbleImg,
     content: [
       'A expansão de empresas familiares e grupos corporativos no centro-sul paranaense demanda governança societária sólida e instrumentos de proteção patrimonial.',
       'A criação de holdings patrimoniais aliada a acordos de sócios detalhados minimiza riscos tributários e conflitos sucessórios, assegurando a perenidade dos negócios.',
@@ -464,7 +471,7 @@ export const initialHighlights: HighlightItem[] = [
     title: 'Contratos Mercantis e Governança Jurídica para Expansão Corporativa',
     subtitle: 'Segurança em negociações bilaterais, fusões e parcerias estratégicas.',
     date: '04 de Novembro de 2026',
-    image: '/legal_desk_calltoaction.webp',
+    image: officeMeetingRoomImg,
     content: [
       'Contratos com cláusulas resolutivas claras, estipulações de confidencialidade e responsabilidade civil personalizada são o escudo primário contra disputas onerosas.',
       'Atuamos na formulação e revisão de minutas estratégicas, franquias, joint ventures e operações de fornecimento de grande porte.',
@@ -478,7 +485,7 @@ export const initialHighlights: HighlightItem[] = [
     title: 'Gestão de Riscos e Prevenção de Passivos no Agronegócio e Indústria',
     subtitle: 'Compliance trabalhista, ambiental e contratual para o setor produtivo.',
     date: '28 de Outubro de 2026',
-    image: '/team_congresso.webp',
+    image: teamStudioImg,
     content: [
       'O agronegócio e a indústria representam pilares fundamentais da economia regional. Questões agrárias, possessórias e de regulação ambiental exigem respostas técnicas imediatas.',
       'Oferecemos assessoria jurídica estratégica para prevenir litígios trabalhistas em massa e garantir a regularidade de contratos de arrendamento e parceria rural.'
@@ -507,7 +514,7 @@ export const initialHighlights: HighlightItem[] = [
     title: 'Atendimento Presencial em Guarapuava e Plataforma Digital Integrada',
     subtitle: 'Conectividade segura com clientes em todo o território nacional.',
     date: '02 de Novembro de 2026',
-    image: pubReceptionImg,
+    image: officeReceptionDetailsImg,
     content: [
       'Comunicamos aos nossos clientes e parceiros que, além do tradicional atendimento em nossa sede própria em Guarapuava/PR, disponibilizamos canal digital criptografado para reuniões virtuais e acompanhamento processual.',
       'Dessa forma, clientes em qualquer comarca ou estado contam com a mesma agilidade e atenção exclusiva que consolidaram nossa história.'
@@ -602,7 +609,7 @@ const replaceLegacyStockImage = (img: string | undefined, tag?: string, id?: str
     return pubCivilImg;
   }
   if (id === 'planejamento-sucessorio' || lowerTag.includes('família') || lowerTag.includes('sucess')) {
-    return pubFamilyImg;
+    return pubCivilImg;
   }
   return pubCivilImg;
 };

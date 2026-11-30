@@ -175,12 +175,16 @@ const ImageAttachmentPicker: React.FC<ImageAttachmentPickerProps> = ({
   };
 
   const officePresets = [
-    { label: 'Fachada Sede', path: editorialVisualAssets.facade },
-    { label: 'Fachada Vista Externa', path: editorialVisualAssets.facadeAngle },
-    { label: 'Sala de Atendimento', path: editorialVisualAssets.modernOffice },
+    { label: 'Fachada da Sede', path: editorialVisualAssets.facadeReal },
+    { label: 'Fachada & Placa', path: editorialVisualAssets.facadeSign },
+    { label: 'Sala de Atendimento', path: editorialVisualAssets.consultationRoom },
     { label: 'Recepção da Sede', path: editorialVisualAssets.receptionDetails },
     { label: 'Recepção & Espera', path: editorialVisualAssets.receptionMarble },
     { label: 'Sala de Reuniões', path: editorialVisualAssets.meetingRoom },
+    { label: 'Equipe Advocacia Nicolau', path: editorialVisualAssets.team },
+    { label: 'Dr. Miguel Nicolau', path: editorialVisualAssets.lawyerMiguel },
+    { label: 'Dra. Elizanne Soares', path: editorialVisualAssets.lawyerElizanne },
+    { label: 'Dr. Felipe Bahls', path: editorialVisualAssets.lawyerFelipe },
     { label: 'Criminal / Plenário', path: editorialVisualAssets.criminal },
     { label: 'Cível / Contratos', path: editorialVisualAssets.civil },
   ];

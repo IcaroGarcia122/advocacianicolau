@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ContactInfo,
@@ -47,6 +47,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       ? `Olá, gostaria de agendar uma consulta preferencialmente com ${preselectedLawyer}.`
       : '',
   });
+
+  useEffect(() => {
+    if (preselectedLawyer) {
+      setFormData((prev) => ({
+        ...prev,
+        message: `Olá, gostaria de agendar uma consulta preferencialmente com ${preselectedLawyer}.`,
+      }));
+    }
+  }, [preselectedLawyer]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -120,9 +129,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contato" className="py-24 lg:py-32 bg-[#17130F] text-[#FAF8F4] relative overflow-hidden">
-      {/* Background ambient accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#B89554]/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="contato" className="py-16 lg:py-22 bg-[#17130F] text-[#FAF8F4] relative overflow-hidden border-t border-[#B89554]/20">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Kicker */}
@@ -323,7 +330,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#282019]/60 border border-[#B89554]/40 p-8 sm:p-10 shadow-2xl rounded-3xl relative">
+            <div className="bg-[#282019]/55 border border-[#B89554]/30 p-7 sm:p-9 rounded-2xl relative">
               <div className="mb-6">
                 <h3
                   className="text-2xl font-normal text-[#FAF8F4] mb-2"

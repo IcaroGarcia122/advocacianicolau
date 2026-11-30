@@ -263,7 +263,7 @@ export const LawyerDetailPage: React.FC<LawyerDetailPageProps> = ({
                   {lawyer.name}
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#2E2721] font-normal leading-relaxed border-l-2 border-[#B89554] pl-4">
+                <p className="text-base sm:text-lg text-[#2E2721] font-normal leading-relaxed">
                   {lawyer.summary}
                 </p>
               </div>

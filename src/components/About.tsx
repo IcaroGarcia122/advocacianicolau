@@ -1,129 +1,160 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, MapPin, MessageSquare, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  MessageSquare,
+  X,
+} from 'lucide-react';
 import { ContactInfo, editorialVisualAssets, initialContactInfo } from '../data/officeData';
 
 interface AboutProps {
   contactInfo?: ContactInfo;
 }
 
+const SLIDE_TRANSLATE_CLASSES = [
+  'translate-x-0',
+  '-translate-x-full',
+  '-translate-x-[200%]',
+  '-translate-x-[300%]',
+  '-translate-x-[400%]',
+  '-translate-x-[500%]',
+];
+
 export const About: React.FC<AboutProps> = ({ contactInfo = initialContactInfo }) => {
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
   const [activeOfficePhoto, setActiveOfficePhoto] = useState<number>(0);
+  const touchStartXRef = useRef<number | null>(null);
 
   const officePhotos = [
     {
-      src: editorialVisualAssets.facade,
-      alt: 'Fachada frontal da sede própria da Advocacia Nicolau em Guarapuava, PR',
-      caption: 'Fachada Frontal',
-      objectPosition: 'object-center',
+      src: editorialVisualAssets.facadeReal,
+      alt: 'Fachada da sede da Advocacia Nicolau em Guarapuava, PR',
+      caption: 'Fachada da Sede',
+      objectPosition: 'object-[center_42%]',
     },
     {
-      src: editorialVisualAssets.facadeAngle,
-      alt: 'Vista externa da sede da Advocacia Nicolau em Guarapuava, PR',
-      caption: 'Vista Externa da Sede',
-      objectPosition: 'object-center',
-    },
-    {
-      src: editorialVisualAssets.modernOffice,
-      alt: 'Sala de atendimento da Advocacia Nicolau com painel institucional em Guarapuava, PR',
-      caption: 'Sala de Atendimento',
-      objectPosition: 'object-[center_55%]',
+      src: editorialVisualAssets.facadeSign,
+      alt: 'Placa institucional na fachada da Advocacia Nicolau com registro dos sócios',
+      caption: 'Placa Institucional',
+      objectPosition: 'object-[center_48%]',
     },
     {
       src: editorialVisualAssets.receptionDetails,
       alt: 'Recepção da Advocacia Nicolau em Guarapuava, PR',
       caption: 'Recepção da Sede',
-      objectPosition: 'object-[center_62%]',
+      objectPosition: 'object-[center_58%]',
     },
     {
       src: editorialVisualAssets.receptionMarble,
       alt: 'Recepção e sala de espera da Advocacia Nicolau em Guarapuava, PR',
-      caption: 'Recepção & Sala de Espera',
-      objectPosition: 'object-[center_62%]',
+      caption: 'Sala de Espera',
+      objectPosition: 'object-[center_58%]',
+    },
+    {
+      src: editorialVisualAssets.consultationRoom,
+      alt: 'Sala de atendimento com emblema institucional AN Advocacia Nicolau Desde 1978',
+      caption: 'Sala de Atendimento',
+      objectPosition: 'object-[center_50%]',
     },
     {
       src: editorialVisualAssets.meetingRoom,
-      alt: 'Sala de reuniões e atendimento da Advocacia Nicolau em Guarapuava, PR',
+      alt: 'Sala de reuniões da Advocacia Nicolau em Guarapuava, PR',
       caption: 'Sala de Reuniões',
-      objectPosition: 'object-[center_55%]',
+      objectPosition: 'object-[center_52%]',
     },
   ];
+
+  const handlePrevPhoto = () => {
+    setActiveOfficePhoto((prev) => (prev - 1 + officePhotos.length) % officePhotos.length);
+  };
+
+  const handleNextPhoto = () => {
+    setActiveOfficePhoto((prev) => (prev + 1) % officePhotos.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const delta = touchStartXRef.current - endX;
+    touchStartXRef.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) {
+        handleNextPhoto();
+      } else {
+        handlePrevPhoto();
+      }
+    }
+  };
 
   const whatsappUrl = `https://wa.me/${contactInfo.whatsappNumberDigits}?text=${encodeURIComponent(
     'Olá! Gostaria de falar com a Advocacia Nicolau sobre os serviços do escritório.'
   )}`;
 
-  const activePhoto = officePhotos[activeOfficePhoto] || officePhotos[0];
+  const slideTranslateClass = SLIDE_TRANSLATE_CLASSES[activeOfficePhoto] || 'translate-x-0';
 
   return (
     <section
       id="sobre"
-      className="relative z-10 py-20 lg:py-28 bg-[#1E1712] text-[#FAF8F4] overflow-hidden border-t border-[#B89554]/20"
+      className="relative z-10 py-16 lg:py-20 bg-[#1E1712] text-[#FAF8F4] overflow-hidden border-t border-[#B89554]/20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Real Architectural Photography Gallery of the Office */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Single-Photo Office Carousel */}
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="relative rounded-2xl overflow-hidden border border-[#B89554]/35 bg-[#140F0C] shadow-2xl">
-              {/* Main Active View */}
-              <div className="aspect-[16/10] w-full overflow-hidden bg-[#140F0C]">
-                <img
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  className={`w-full h-full object-cover ${activePhoto.objectPosition} transition-all duration-300`}
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.src = editorialVisualAssets.facade;
-                  }}
-                />
-              </div>
-
-              {/* Multi-Photo Selector Strip displaying all office environments */}
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 p-3 bg-[#100C09] border-t border-[#B89554]/20">
-                {officePhotos.map((photo, idx) => {
-                  const isSelected = activeOfficePhoto === idx;
-                  return (
-                    <button
-                      key={photo.caption}
-                      type="button"
-                      onClick={() => setActiveOfficePhoto(idx)}
-                      title={photo.caption}
-                      aria-label={`Ver foto: ${photo.caption}`}
-                      className={`group relative overflow-hidden rounded-lg border transition-all text-left cursor-pointer focus-visible:outline-none ${
-                        isSelected
-                          ? 'border-[#D6B779] ring-1 ring-[#D6B779]/70 opacity-100'
-                          : 'border-[#B89554]/25 opacity-70 hover:opacity-100 hover:border-[#B89554]/60'
-                      }`}
-                    >
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-[#17130F]">
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          className={`w-full h-full object-cover ${photo.objectPosition} group-hover:scale-[1.05] transition-transform duration-300`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="px-5 py-4 sm:px-6 sm:py-4 bg-[#140F0C] border-t border-[#B89554]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs text-[#FAF8F4]/90 font-normal">
-                  <MapPin className="w-3.5 h-3.5 text-[#D6B779] shrink-0" />
-                  <span>
-                    {activePhoto.caption} · {contactInfo.address}
-                  </span>
-                </div>
-                <span
-                  className="text-[10px] uppercase tracking-[0.22em] text-[#D6B779] font-medium whitespace-nowrap"
-                  style={{ fontFamily: "'Cinzel', serif" }}
+            <div className="max-w-[460px] mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-[#B89554]/30 bg-[#140F0C] shadow-lg">
+              <div
+                className="relative w-full aspect-[4/5] overflow-hidden bg-[#100C09]"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
+                {/* Sliding horizontal track showing one photo at a time */}
+                <div
+                  className={`flex h-full w-full transition-transform duration-500 ease-out motion-reduce:transition-none ${slideTranslateClass}`}
                 >
-                  Sede da Advocacia Nicolau
-                </span>
+                  {officePhotos.map((photo, idx) => (
+                    <div
+                      key={photo.caption}
+                      aria-hidden={idx !== activeOfficePhoto}
+                      className="w-full h-full shrink-0 bg-[#100C09]"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        className={`w-full h-full object-cover ${photo.objectPosition}`}
+                        loading={idx <= 1 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        onError={(e) => {
+                          e.currentTarget.src = editorialVisualAssets.receptionMarble;
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Previous / Next side arrows */}
+                <button
+                  type="button"
+                  onClick={handlePrevPhoto}
+                  aria-label="Foto anterior do escritório"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#140F0C]/75 hover:bg-[#17130F] text-[#FAF8F4] hover:text-[#D6B779] border border-[#B89554]/40 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CBA86B]"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextPhoto}
+                  aria-label="Próxima foto do escritório"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#140F0C]/75 hover:bg-[#17130F] text-[#FAF8F4] hover:text-[#D6B779] border border-[#B89554]/40 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CBA86B]"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
             </div>
           </div>

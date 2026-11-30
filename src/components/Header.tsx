@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Logo } from './Logo';
 import { MessageSquare, Menu, X } from 'lucide-react';
 import { ContactInfo } from '../data/officeData';
@@ -17,20 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
   onOpenAdmin,
 }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
@@ -61,74 +48,66 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header
-      className="absolute top-0 left-0 right-0 z-40 bg-gradient-to-b from-[#17130F]/95 via-[#17130F]/75 to-transparent py-5 sm:py-7 px-4 sm:px-6 lg:px-8"
-    >
+    <header className="absolute top-0 left-0 right-0 z-40 py-4 sm:py-5 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#17130F]/90 via-[#17130F]/65 to-transparent">
       <div className="w-full max-w-7xl mx-auto">
-        {/* Desktop & Laptop Layout: Aligned and centered on page (Left in-page links | Center Logo | Right external links) */}
-        <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center gap-2 xl:gap-6 2xl:gap-8 w-full">
-          
-          {/* Left Session Links (In-page anchor sections, aligned towards center) */}
-          <nav className="flex items-center justify-end gap-2 xl:gap-4 2xl:gap-5 text-xs lg:text-[11.5px] xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] font-medium">
+        {/* Desktop & Laptop Layout: Left links | Center Official Logo | Right links */}
+        <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center gap-4 xl:gap-8 w-full">
+          {/* Left Session Links */}
+          <nav className="flex items-center justify-end gap-4 xl:gap-6 text-xs xl:text-[13.5px] tracking-[0.04em] font-medium">
             {leftNavLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`relative py-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  className={`relative py-1.5 transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#FAF8F4] font-semibold text-shadow-sm'
-                      : 'text-[#FAF8F4]/85 hover:text-[#CBA86B]'
+                      ? 'text-[#FAF8F4] font-semibold'
+                      : 'text-[#FAF8F4]/80 hover:text-[#CBA86B]'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#CBA86B] rounded-full shadow-[0_0_8px_rgba(203,168,107,0.8)]" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#CBA86B]" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Center: Official Golden Logo (Perfect horizontal and vertical center of page) */}
-          <div className="flex items-center justify-center px-2 xl:px-6 shrink-0">
+          {/* Center: Official Golden Logo */}
+          <div className="flex items-center justify-center px-2 xl:px-4 shrink-0">
             <button
               onClick={() => handleNavClick('inicio')}
-              className="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89554] cursor-pointer hover:scale-[1.03] transition-transform duration-200"
+              className="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89554] cursor-pointer transition-opacity hover:opacity-90"
               aria-label="Advocacia Nicolau - Voltar ao início"
             >
-              <Logo
-                variant="gold"
-                size="lg"
-                className="drop-shadow-xl"
-              />
+              <Logo variant="gold" size="lg" />
             </button>
           </div>
 
-          {/* Right Session Links (External page links, aligned towards center) */}
-          <nav className="flex items-center justify-start gap-3 xl:gap-5 2xl:gap-6 text-xs lg:text-[12px] xl:text-[13.5px] 2xl:text-[14.5px] tracking-[0.05em] font-medium">
+          {/* Right Session Links */}
+          <nav className="flex items-center justify-start gap-4 xl:gap-6 text-xs xl:text-[13.5px] tracking-[0.04em] font-medium">
             {rightNavLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`relative py-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  className={`relative py-1.5 transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#FAF8F4] font-semibold text-shadow-sm'
-                      : 'text-[#FAF8F4]/85 hover:text-[#CBA86B]'
+                      ? 'text-[#FAF8F4] font-semibold'
+                      : 'text-[#FAF8F4]/80 hover:text-[#CBA86B]'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#CBA86B] rounded-full shadow-[0_0_8px_rgba(203,168,107,0.8)]" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#CBA86B]" />
                   )}
                 </button>
               );
             })}
           </nav>
-
         </div>
 
         {/* Mobile & Tablet Header with Centered Large Logo */}

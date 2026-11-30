@@ -37,7 +37,7 @@ export const AnnouncementsSection: React.FC<AnnouncementsSectionProps> = ({
   return (
     <section
       id="publicacoes"
-      className="relative z-10 py-20 lg:py-28 bg-white text-[#17130F] border-t border-[#8C6F36]/25 overflow-hidden"
+      className="relative z-10 py-14 lg:py-20 bg-white text-[#17130F] border-t border-[#8C6F36]/20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

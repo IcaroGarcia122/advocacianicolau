@@ -6,6 +6,7 @@ import {
   initialContactInfo,
   CorporateSettings,
   getStoredCorporateSettings,
+  editorialVisualAssets,
 } from '../data/officeData';
 import { Logo } from './Logo';
 
@@ -93,15 +94,11 @@ export const CorporatePage: React.FC<CorporatePageProps> = ({
         {/* Subtle Watermark on white background */}
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-full opacity-[0.07] pointer-events-none flex justify-end items-center overflow-hidden">
           <img
-            src="/logo_nicolau_dourado.webp"
+            src={editorialVisualAssets.logo}
             alt=""
-            className="w-[36rem] h-auto object-contain translate-x-1/4 filter contrast-125"
+            className="w-[36rem] h-auto object-contain translate-x-1/4"
             loading="lazy"
             decoding="async"
-            onError={(e) => {
-              const target = e.currentTarget;
-              target.src = '/logo_nicolau_dourado.png';
-            }}
           />
         </div>
 
