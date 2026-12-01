@@ -11,10 +11,12 @@ import lawyerFelipeImg from '../assets/images/optimized/lawyer_felipe.webp';
 import lawyerElizanneImg from '../assets/images/optimized/lawyer_elizanne.webp';
 import lawyerMiguelImg from '../assets/images/optimized/lawyer_miguel.webp';
 import teamStudioImg from '../assets/images/optimized/team_studio.webp';
+import heroColumnsImg from '../assets/images/optimized/hero_columns.webp';
 
 export const editorialVisualAssets = {
   criminal: pubCriminalImg,
   civil: pubCivilImg,
+  heroColumns: heroColumnsImg,
   facadeReal: officeFacadeFrontRealImg,
   facadeSign: officeFacadeSignRealImg,
   consultationRoom: officeConsultationRealImg,
@@ -148,7 +150,7 @@ export const initialContactInfo: ContactInfo = {
   googleMapsUrl:
     'https://maps.google.com/maps?q=Advocacia%20Nicolau%2C%20Rua%20Cel.%20Lustosa%2C%201022%20-%20Centro%2C%20Guarapuava%20-%20PR%2C%2085010-060%2C%20Brasil&t=&z=17&ie=UTF8&iwloc=&output=embed',
   googleMapsPlaceUrl: 'https://share.google/YY8BFj1KDYkBx1t9E',
-  googleProfileUrl: 'https://g.page/r/CWaOiasgkK5eEBM/review',
+  googleProfileUrl: 'https://share.google/4Ux5GatjaVlV4Sd1H',
 };
 
 export const lawyers: Lawyer[] = [

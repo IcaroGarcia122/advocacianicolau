@@ -129,6 +129,12 @@ const loadNormalizedContactInfo = (): ContactInfo => {
     ) {
       migrated.googleMapsPlaceUrl = initialContactInfo.googleMapsPlaceUrl;
     }
+    if (
+      !parsed.googleProfileUrl ||
+      parsed.googleProfileUrl.includes('g.page/r/CWaOiasgkK5eEBM/review')
+    ) {
+      migrated.googleProfileUrl = initialContactInfo.googleProfileUrl;
+    }
     if (!Array.isArray(parsed.emergencyContacts) || parsed.emergencyContacts.length === 0) {
       migrated.emergencyContacts = initialContactInfo.emergencyContacts;
     }

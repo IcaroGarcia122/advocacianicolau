@@ -55,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={() => onNavigate('inicio')}
               className="cursor-pointer focus:outline-none"
             >
-              <Logo variant="gold" size="md" />
+              <Logo variant="gold" size="lg" />
             </button>
           </div>
 
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({
             <a
               href={
                 contactInfo.googleProfileUrl?.trim() ||
-                'https://g.page/r/CWaOiasgkK5eEBM/review'
+                'https://share.google/4Ux5GatjaVlV4Sd1H'
               }
               target="_blank"
               rel="noopener noreferrer"

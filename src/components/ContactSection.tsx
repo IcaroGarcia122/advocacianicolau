@@ -188,7 +188,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <a
                       href={
                         contactInfo.googleProfileUrl?.trim() ||
-                        'https://g.page/r/CWaOiasgkK5eEBM/review'
+                        'https://share.google/4Ux5GatjaVlV4Sd1H'
                       }
                       target="_blank"
                       rel="noopener noreferrer"
